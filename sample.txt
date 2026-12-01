@@ -1,0 +1,4 @@
+Python packaging with setuptools is a lot like building Java projects with Maven.
+You describe the project in one file, and the build tool does the rest.
+With Maven the file is pom.xml; with setuptools the file is pyproject.toml.
+Packaging Python code makes it easy to share, install and test.

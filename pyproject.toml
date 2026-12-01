@@ -1,0 +1,42 @@
+# pyproject.toml is to setuptools what pom.xml is to Maven:
+# it describes the project, its dependencies, and how to build it.
+
+[build-system]
+# Like Maven's build plugins: the tools needed to BUILD the package.
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Like groupId/artifactId/version in Maven.
+name = "textstats"
+version = "0.1.0"
+description = "A tiny tool that counts words, lines and characters in text files."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+authors = [{ name = "Your Name", email = "you@example.com" }]
+keywords = ["text", "statistics", "practice"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+]
+# Runtime dependencies (like Maven <dependencies> with compile scope).
+# Empty on purpose - see exercise 3 in the README.
+dependencies = []
+
+[project.optional-dependencies]
+# Like Maven's test scope: installed only when asked for.
+# Install with: pip install -e ".[dev]"
+dev = ["pytest>=7"]
+
+[project.scripts]
+# Creates a "textstats" command on install that calls textstats.cli:main
+textstats = "textstats.cli:main"
+
+[tool.setuptools.packages.find]
+# "src layout": code lives in src/, like Maven's src/main/java
+where = ["src"]
+
+[tool.setuptools.package-data]
+# Non-Python files to ship inside the package (like src/main/resources)
+textstats = ["data/*.txt"]
